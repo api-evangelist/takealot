@@ -66,7 +66,7 @@
 
 Takealot is South Africa's largest online retailer and the flagship brand of the Takealot Group, a Cape Town-headquartered e-commerce holding company that is majority-owned (approximately 96%) by Naspers through its consumer-internet arm Prosus. The Group operates a connected ecosystem of consumer brands — Takealot.com (general merchandise marketplace), Mr D (on-demand food and grocery delivery), Superbalist.com (fashion and homeware, divested in September 2024 to a South African consortium led by Blank Canvas Capital but historically associated with the Group), and TFS (Takealot Fulfilment Services, the Group's first- and last-mile logistics arm) — and employs more than 7,300 people across South Africa. Takealot.com itself is a 1P-plus-3P hybrid marketplace where Takealot Retail sells its own inventory alongside thousands of third-party Marketplace sellers; sellers list, price, fulfil, and analyse their offers through the Seller Portal at seller.takealot.com and programmatically via the public Takealot Seller API. The Seller API is the company's primary external developer surface — a Swagger 2.0 / OpenAPI REST API at seller-api.takealot.com that exposes offer management (single and 10,000-item batch create / update / patch), stock-health and storage-fee diagnostics, and sales / order / customer-invoice reporting, authenticated with per-seller API keys minted from the Seller Portal and governed by per-key rate-limit headers (x-RateLimit-Limit / Remaining / Reset). There is no public buyer-side / catalog / consumer-facing API, no published OAuth flow, no webhook surface, no SDKs, no CLI, and no developer Slack / forum; the Group's GitHub presence (TAKEALOT org) is a small set of archived infrastructure forks (Diamond, statsite, kafka-connect-bigquery, protoc-gen-bq-schema, Newtonsoft.Json, Lithium) rather than a maintained developer platform. The Seller API is the integration point that powers South Africa's marketplace-listing tool ecosystem (Stock2Shop, Wherehouse, Flowgear, OrderEazi, and similar) and is the canonical artifact to profile for any Takealot capability work.
 
-**Areas:** Commerce · E-Commerce · Marketplace · Retail · Marketplace Sellers · Offers · Order · Sales · Stock Management · fulfilment · Logistics · Food Delivery
+**Areas:** Commerce · E-Commerce · Marketplace · Retail · Marketplace Sellers · Offers · Order · Sales · Stock Management · Fulfilment · Logistics · Food Delivery
 
 ## Takealot on APIs.io
 
@@ -97,6 +97,28 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Takealot Agentic Access](https://apis.io/agentic-access/takealot/takealot-agentic-access/)
 
+#### JSON Schema (11)
+
+The data models the API reads and writes.
+
+- [CustomerInvoicesResponse](https://apis.io/schemas/takealot/takealot-customer-invoices-response/)
+- [SalesSummaryResponse](https://apis.io/schemas/takealot/takealot-sales-summary-response/)
+- [V2Offer](https://apis.io/schemas/takealot/takealot-v2-offer/)
+- [V2OfferBatch](https://apis.io/schemas/takealot/takealot-v2-offer-batch/)
+- [V2OfferBatchCreateUpdate](https://apis.io/schemas/takealot/takealot-v2-offer-batch-create-update/)
+- [V2OfferSingleCreate](https://apis.io/schemas/takealot/takealot-v2-offer-single-create/)
+- [V2OfferSingleUpdate](https://apis.io/schemas/takealot/takealot-v2-offer-single-update/)
+- [V2OfferUpdateSuccessResponse](https://apis.io/schemas/takealot/takealot-v2-offer-update-success-response/)
+- [V2Offers](https://apis.io/schemas/takealot/takealot-v2-offers/)
+- [ViewSalesOrdersResponse](https://apis.io/schemas/takealot/takealot-view-sales-orders-response/)
+- [ViewSalesResponse](https://apis.io/schemas/takealot/takealot-view-sales-response/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Takealot Context](https://apis.io/jsonld/takealot/takealot-context/)
+
 #### Collections (13)
 
 Postman and Open Collection request collections.
@@ -115,6 +137,19 @@ Postman and Open Collection request collections.
 - [Takealot Seller Create a batch view sales API](https://apis.io/collections/takealot/open-takealot-view-sales-api/)
 - [Takealot Seller Create a batch view sales orders API](https://apis.io/collections/takealot/open-takealot-view-sales-orders-api/)
 
+#### Overlays (2)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [Takealot Get Offers Api Certification Overlay](https://apis.io/overlays/takealot/takealot-get-offers-api-certification-overlay/)
+- [Takealot Get Offers Count Api Certification Overlay](https://apis.io/overlays/takealot/takealot-get-offers-count-api-certification-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [Takealot API Rules](https://apis.io/rules/takealot/takealot-rules/)
+
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
@@ -127,22 +162,23 @@ Authentication, trust centre, and vulnerability disclosure.
 Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
 - [Website](https://www.takealot.com)
+- [Security](https://www.takealot.com/help/responsible-disclosure-policy)
 - [Privacy policy](https://www.takealot.com/help-centre/legal/privacy-policy)
 
 ## API Evangelist rating
 
-**Kin Score 24.5** — emerging · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 29.2** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 67.0 |
-| Contract quality | 41.8 |
-| Contract governance | 0.0 |
-| Operational transparency | 5.3 |
+| Discoverability | 67.9 |
+| Contract quality | 50.6 |
+| Contract governance | 13.6 |
+| Operational transparency | 14.3 |
 | Developer ergonomics | 21.4 |
-| Access clarity | 10.5 |
+| Access clarity | 8.5 |
 
-**Agent readiness 22.3** — agent-aware
+**Agent readiness 21.4** — agent-aware
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -165,6 +201,13 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | — |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
 **Regulatory alignment 21.6** — Horizontal (data, software, accessibility, platform)
 
